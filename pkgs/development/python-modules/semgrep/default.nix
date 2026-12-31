@@ -112,6 +112,13 @@ buildPythonPackage (finalAttrs: {
   # copies the binary but doesn't retain the executable bit
   env.SEMGREP_SKIP_BIN = true;
 
+  # unset PYTHONPATH because this can break things and we only
+  # need our explicitly set dependencies
+  makeWrapperArgs = [
+    "--unset"
+    "PYTHONPATH"
+  ];
+
   pythonRelaxDeps = [
     "boltons"
     "click"
